@@ -55,7 +55,7 @@ fn main() {
                 base_path,
                 password,
                 salt,
-                custom_styles: custom_styles_path,
+                wrapper,
             } = match load_config(config, Some(&indir)) {
                 Ok(config) => config,
                 Err(error) => {
@@ -127,8 +127,9 @@ fn main() {
             let cipher = hashed_password.cipher().expect("valid key length");
             let file_paths_key = derive_file_paths_key(&hashed_password).expect("valid key length");
 
+            let wrapper = wrapper.unwrap_or_default();
             let mut custom_styles = String::new();
-            if let Some(custom_styles_path) = custom_styles_path {
+            if let Some(custom_styles_path) = wrapper.custom_styles {
                 File::open(&custom_styles_path)
                     .unwrap_or_else(|err| {
                         println!(
@@ -161,10 +162,10 @@ fn main() {
                 base_path: base_path.as_deref().unwrap_or("/"),
                 crypto_check: &crypto_check,
                 salt: &salt,
+                title: wrapper.title.as_deref(),
+                message: wrapper.message.as_deref(),
+                include_attribution: wrapper.include_attribution.unwrap_or(true),
                 custom_styles,
-                title: None,
-                message: None,
-                include_attribution: true,
             })
             .unwrap_or_else(|err| {
                 eprintln!("error: failed to get wrapper HTML: {err:?}");
@@ -184,7 +185,7 @@ fn main() {
 
                 let (is_entrypoint, encrypted_data, encrypted_path) =
                     encrypt_file(file_path, &cipher, &file_paths_key).unwrap_or_else(|err| {
-                        eprintln!("Failed to encrypt {file:?}: {err:?}");
+                        eprintln!("error: failed to encrypt {file:?}: {err:?}");
                         std::process::exit(1);
                     });
 

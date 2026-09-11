@@ -4,7 +4,7 @@ import { JSON5, JSONC } from "bun";
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 
-export interface SwCryptsConfig extends Omit<WrapperOptions, "basePath" | "cryptoCheck" | "salt"> {
+export interface SwCryptsConfig {
   $schema?: string;
 
   basePath?: string;
@@ -13,14 +13,19 @@ export interface SwCryptsConfig extends Omit<WrapperOptions, "basePath" | "crypt
   salt?: string;
 
   /**
-   * Path to a CSS file to override the default styling of SwCrypts' password
-   * prompt page. Note that the contents of this file are **NOT sanitised**
-   * and are injected directly into the wrapper HTML.
-   *
-   * To see what can be styled, refer to the [wrapper HTML template](
-   * https://github.com/lafkpages/swcrypts/blob/main/packages/lib/wrapper/index.html).
+   * Customise SwCrypts' wrapper page.
    */
-  customStyles?: string;
+  wrapper?: Omit<WrapperOptions, "basePath" | "cryptoCheck" | "salt" | "customStyles"> & {
+    /**
+     * Path to a CSS file to override the default styling of SwCrypts' password
+     * prompt page. Note that the contents of this file are **NOT sanitised**
+     * and are injected directly into the wrapper HTML.
+     *
+     * To see what can be styled, refer to the [wrapper HTML template](
+     * https://github.com/lafkpages/swcrypts/blob/main/packages/lib/src/wrapper/index.html).
+     */
+    customStyles?: string;
+  };
 }
 
 async function findConfigFile(indir?: string) {

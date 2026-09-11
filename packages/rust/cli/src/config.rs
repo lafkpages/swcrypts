@@ -6,13 +6,23 @@ use std::{
 use serde::Deserialize;
 
 #[derive(Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct WrapperConfig {
+    pub title: Option<String>,
+    pub message: Option<String>,
+    pub include_attribution: Option<bool>,
+    pub custom_styles: Option<String>,
+}
+
+#[derive(Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Config {
     pub base_path: Option<String>,
 
     pub password: Option<String>,
     pub salt: Option<String>,
 
-    pub custom_styles: Option<String>,
+    pub wrapper: Option<WrapperConfig>,
 }
 
 #[derive(Debug)]

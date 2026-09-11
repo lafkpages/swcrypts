@@ -110,14 +110,17 @@ export default defineCommand({
     const filePathsKey = await deriveFilePathsKey(hashedPassword);
 
     const customStylesPath =
-      config.customStyles && configPath ? resolve(configPath, "..", config.customStyles) : null;
+      config.wrapper?.customStyles && configPath
+        ? resolve(configPath, "..", config.wrapper.customStyles)
+        : null;
     const customStyles = customStylesPath ? await Bun.file(customStylesPath).text() : null;
 
     await rm(flags.outdir, { recursive: true, force: true });
 
     const wrapperHtml = getWrapperHtml({
-      ...config, // careful if new fields are added
+      ...config.wrapper,
 
+      basePath: config.basePath,
       cryptoCheck: await generateCryptoCheck(hashedPassword),
       salt,
       customStyles,
