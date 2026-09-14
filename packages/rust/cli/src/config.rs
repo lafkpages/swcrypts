@@ -128,3 +128,20 @@ pub fn load_config(
         source,
     })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_camel_case_wrapper_config() {
+        let config: Config = json5::from_str(
+            r#"{ "basePath": "/demo", "wrapper": { "title": "T", "includeAttribution": false } }"#,
+        )
+        .unwrap();
+        assert_eq!(config.base_path.as_deref(), Some("/demo"));
+        let wrapper = config.wrapper.unwrap();
+        assert_eq!(wrapper.title.as_deref(), Some("T"));
+        assert_eq!(wrapper.include_attribution, Some(false));
+    }
+}

@@ -42,3 +42,7 @@ jobs:
       - name: Build Rust packages in release mode
         run: cargo build --release
         working-directory: packages/rust
+
+      - name: Run Rust tests
+        run: cargo test
+        working-directory: packages/rust

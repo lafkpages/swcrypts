@@ -11,3 +11,6 @@ rpassword = "7.5"
 serde = { workspace = true }
 swcrypts-core = { workspace = true }
 walkdir = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"

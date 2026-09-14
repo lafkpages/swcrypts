@@ -88,7 +88,8 @@ fn main() {
 
             eprintln!("Found {} files to encrypt.", files.len());
 
-            let password = password.or(config_password)
+            let password = password
+                .or(config_password)
                 .or_else(|| env::var("SWCRYPTS_PASSWORD").ok())
                 .unwrap_or_else(|| {
                     prompt_password("Enter password: ").expect("failed to read password")
@@ -99,7 +100,8 @@ fn main() {
                 std::process::exit(1);
             }
 
-            let mut salt_hex = salt.or(config_salt)
+            let mut salt_hex = salt
+                .or(config_salt)
                 .or_else(|| env::var("SWCRYPTS_SALT").ok())
                 .unwrap_or_else(|| {
                     prompt_password("Enter salt (or leave empty for random): ")
