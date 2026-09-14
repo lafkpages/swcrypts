@@ -37,8 +37,13 @@ enum Commands {
         indir: PathBuf,
         #[arg(short, long)]
         outdir: PathBuf,
+
         #[arg(short, long)]
         config: Option<PathBuf>,
+        #[arg(short, long)]
+        password: Option<String>,
+        #[arg(short, long)]
+        salt: Option<String>,
     },
 }
 
@@ -50,11 +55,13 @@ fn main() {
             indir,
             outdir,
             config,
+            password,
+            salt,
         } => {
             let Config {
                 base_path,
-                password,
-                salt,
+                password: config_password,
+                salt: config_salt,
                 wrapper,
             } = match load_config(config, Some(&indir)) {
                 Ok(config) => config,
@@ -81,7 +88,7 @@ fn main() {
 
             eprintln!("Found {} files to encrypt.", files.len());
 
-            let password = password
+            let password = password.or(config_password)
                 .or_else(|| env::var("SWCRYPTS_PASSWORD").ok())
                 .unwrap_or_else(|| {
                     prompt_password("Enter password: ").expect("failed to read password")
@@ -92,7 +99,7 @@ fn main() {
                 std::process::exit(1);
             }
 
-            let mut salt_hex = salt
+            let mut salt_hex = salt.or(config_salt)
                 .or_else(|| env::var("SWCRYPTS_SALT").ok())
                 .unwrap_or_else(|| {
                     prompt_password("Enter salt (or leave empty for random): ")
