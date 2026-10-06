@@ -2,6 +2,7 @@
 
 ![GitHub Licence](https://img.shields.io/github/license/lafkpages/swcrypts)
 ![CI](https://img.shields.io/github/check-runs/lafkpages/swcrypts/main)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/lafkpages/swcrypts)
 
 <br>
 
