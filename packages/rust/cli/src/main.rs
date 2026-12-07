@@ -213,10 +213,12 @@ fn main() {
                 let file_path = indir.join(&file);
 
                 let (is_entrypoint, encrypted_data, encrypted_path) =
-                    encrypt_file(file_path, &cipher, &file_paths_key).unwrap_or_else(|err| {
-                        eprintln!("error: failed to encrypt {file:?}: {err:?}");
-                        std::process::exit(1);
-                    });
+                    encrypt_file(&file_path, &file, &cipher, &file_paths_key).unwrap_or_else(
+                        |err| {
+                            eprintln!("error: failed to encrypt {file:?}: {err:?}");
+                            std::process::exit(1);
+                        },
+                    );
 
                 if is_entrypoint {
                     let out_path = outdir.join(file);
