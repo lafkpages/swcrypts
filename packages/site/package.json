@@ -1,7 +1,7 @@
 {
   "name": "@swcrypts/site",
   "devDependencies": {
-    "astro": "^7.3.2"
+    "astro": "^7.4.14"
   },
   "scripts": {
     "dev": "astro dev",
