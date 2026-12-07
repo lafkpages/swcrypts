@@ -6,8 +6,10 @@
 version: 2
 updates:
   - package-ecosystem: "bun"
-    directories:
-      - "/"
-      - "/packages/*"
+    # Scan only the workspace root. The root scan already traverses every
+    # workspace member (packages/*) and updates the shared root bun.lock.
+    # Adding "/packages/*" here makes Dependabot scan each member twice and
+    # open duplicate PRs for the same dependency.
+    directory: "/"
     schedule:
       interval: "weekly"
