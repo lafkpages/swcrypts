@@ -11,13 +11,15 @@ import Base from "../layouts/Base.astro";
   <section>
     <h2>Cryptography</h2>
     <ul>
-      <li><strong>Cipher:</strong> AES-256-GCM</li>
+      <li>
+        <strong>Cipher:</strong> AES-256-GCM
+      </li>
       <li>
         <strong>Key derivation:</strong> PBKDF2-HMAC-SHA256 with 600,000 iterations
       </li>
       <li>
-        <strong>Salt:</strong> 16-byte random, persisted across rebuilds so returning visitors are not
-        prompted again
+        <strong>Salt:</strong> 16-byte random, persisted across rebuilds so returning visitors are
+        not prompted again
       </li>
     </ul>
   </section>

@@ -27,16 +27,18 @@ const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.s
   <body>
     <header class="site-header">
       <div class="container">
-        <a href="/" class="logo">SwCrypts</a>
-        <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"> ☰ </button>
+        <a href="/" class="logo">
+          SwCrypts
+        </a>
+        <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+          ☰
+        </button>
         <nav class="site-nav">
-          {
-            navLinks.map(([href, label]) => (
-              <a href={href} class:list={["nav-link", { active: isActive(href) }]}>
-                {label}
-              </a>
-            ))
-          }
+          {navLinks.map(([href, label]) => (
+            <a href={href} class:list={["nav-link", { active: isActive(href) }]}>
+              {label}
+            </a>
+          ))}
         </nav>
       </div>
     </header>
@@ -49,8 +51,10 @@ const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.s
       <div class="container">
         <p>
           Encrypted with&nbsp;
-          <a href="https://github.com/lafkpages/swcrypts" target="_blank"> SwCrypts </a>. Password
-          was <code>Hi</code> — but do not use that in production.
+          <a href="https://github.com/lafkpages/swcrypts" target="_blank">
+            SwCrypts
+          </a>
+          . Password was <code>Hi</code> — but do not use that in production.
         </p>
       </div>
     </footer>
